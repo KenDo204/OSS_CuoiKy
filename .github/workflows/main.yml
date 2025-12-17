@@ -1,0 +1,40 @@
+name: CI/CD Full Process
+
+on:
+  push:
+    branches: ["master"]
+
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      # --- PHẦN 1: TEST & BUILD main---
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: "18"
+
+      - name: Test Project 1 (Backend)
+        working-directory: ./Project1-FullStack/backend
+        run: npm install && npm test
+
+      - name: Test Project 1 (Frontend)
+        working-directory: ./Project1-FullStack/frontend
+        run: npm install && npm test && npm run build
+
+      # --- PHẦN 2: DEPLOY ---
+      - name: Deploy Backend Node (Render)
+        if: success()
+        # Thay link Hook của bạn vào đây
+        run: curl -X POST https://api.render.com/deploy/srv-d4vm3ie3jp1c73eo8hk0?key=i4Iy5rCl9v8
+
+      - name: Deploy Project Python (Render)
+        if: success()
+        # Thay link Hook của bạn vào đây
+        run: curl -X POST https://api.render.com/deploy/srv-d4vm4rnpm1nc73brbjq0?key=4VJNPRmZgMM
+
+      - name: Notify Vercel
+        run: echo "Frontend Vercel will auto-deploy."
