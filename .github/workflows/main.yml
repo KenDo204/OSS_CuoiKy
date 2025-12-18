@@ -2,7 +2,7 @@ name: CI/CD Full Process
 
 on:
   push:
-    branches: ["master"]
+    branches: ["main"]
 
 jobs:
   test-and-deploy:
