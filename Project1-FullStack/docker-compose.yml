@@ -1,29 +1,49 @@
+# 1. Phiên bản của Docker Compose định dạng file
 version: '3.8'
+
 services:
+  # --- DỊCH VỤ DATABASE (MySQL) ---
   db:
+    # Sử dụng Image MySQL phiên bản 8.0 từ Docker Hub
     image: mysql:8.0
+    # Thiết lập các biến môi trường cho Database
     environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: testdb
+      MYSQL_ROOT_PASSWORD: root   # Mật khẩu của tài khoản root
+      MYSQL_DATABASE: testdb      # Tên cơ sở dữ liệu sẽ được tạo sẵn
+    # Ánh xạ cổng: Cổng 3307 trên máy máy tính của bạn (Host) nối vào cổng 3306 trong Container
     ports: ["3307:3306"]
-    volumes: [db_data:/var/lib/mysql]
-  
+    # Lưu trữ dữ liệu: Đảm bảo khi tắt container dữ liệu không bị mất
+    volumes: 
+      - db_data:/var/lib/mysql
+
+  # --- DỊCH VỤ BACKEND (Node.js/Python...) ---
   backend:
+    # Tự đóng gói Image dựa trên Dockerfile nằm trong thư mục ./backend
     build: ./backend
+    # Ánh xạ cổng: Chạy cổng 5000 để giao tiếp với bên ngoài
     ports: ["5000:5000"]
-    depends_on: [db]
+    # Ràng buộc: Backend chỉ khởi động sau khi dịch vụ 'db' đã chạy
+    depends_on: 
+      - db
+    # Cung cấp thông tin kết nối Database cho code Backend
     environment:
-      - DB_HOST=db
+      - DB_HOST=db             # Kết nối qua tên service (db), không dùng localhost
       - DB_USER=root
       - DB_PASSWORD=root
       - DB_NAME=testdb
 
+  # --- DỊCH VỤ FRONTEND (React/Vue/Angular) ---
   frontend:
+    # Tự đóng gói Image dựa trên Dockerfile nằm trong thư mục ./frontend
     build: ./frontend
+    # Ánh xạ cổng: Truy cập web tại địa chỉ http://localhost:3000
     ports: ["3000:3000"]
+    # Giữ cho terminal mở (thường dùng cho các ứng dụng React để hot-reload)
     stdin_open: true
+    # Biến môi trường để Frontend biết địa chỉ gọi API của Backend
     environment:
       - REACT_APP_API_URL=http://localhost:5000
 
+# Khai báo Volume để lưu trữ dữ liệu Database bền vững
 volumes:
   db_data:

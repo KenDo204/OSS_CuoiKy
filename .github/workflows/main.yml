@@ -1,40 +1,53 @@
+# 1. Tên của toàn bộ quy trình CI/CD
 name: CI/CD Full Process
 
+# 2. Điều kiện kích hoạt: Chạy khi có code mới được đẩy (push) lên nhánh "main"
 on:
   push:
     branches: ["main"]
 
 jobs:
+  # Định nghĩa một công việc tên là 'test-and-deploy'
   test-and-deploy:
+    # Chạy trên máy ảo hệ điều hành Ubuntu mới nhất của GitHub
     runs-on: ubuntu-latest
+    
     steps:
+      # Bước 3: Tải mã nguồn từ GitHub về máy ảo
       - name: Checkout Code
         uses: actions/checkout@v3
 
-      # --- PHẦN 1: TEST & BUILD main---
+      # --- PHẦN 1: KIỂM TRA (TEST) & XÂY DỰNG (BUILD) ---
+      
+      # Bước 4: Cài đặt môi trường Node.js phiên bản 18 để chạy lệnh npm
       - name: Setup Node
         uses: actions/setup-node@v3
         with:
           node-version: "18"
 
+      # Bước 5: Vào thư mục backend, cài thư viện và chạy các bản test tự động
       - name: Test Project 1 (Backend)
         working-directory: ./Project1-FullStack/backend
         run: npm install && npm test
 
+      # Bước 6: Vào thư mục frontend, test và đóng gói (build) thử để đảm bảo không lỗi giao diện
       - name: Test Project 1 (Frontend)
         working-directory: ./Project1-FullStack/frontend
         run: npm install && npm test && npm run build
 
-      # --- PHẦN 2: DEPLOY ---
+      # --- PHẦN 2: TRIỂN KHAI (DEPLOY) ---
+      
+      # Bước 7: Deploy Backend Node.js lên Render bằng Webhook
+      # 'if: success()' nghĩa là: Chỉ chạy nếu các bước Test ở trên đều thành công (Passed)
       - name: Deploy Backend Node (Render)
         if: success()
-        # Thay link Hook của bạn vào đây
         run: curl -X POST https://api.render.com/deploy/srv-d51cch4hg0os73bqm1r0?key=K_4JwCVMAAg
 
+      # Bước 8: Deploy một ứng dụng khác bằng Python lên Render
       - name: Deploy Project Python (Render)
         if: success()
-        # Thay link Hook của bạn vào đây
         run: curl -X POST https://api.render.com/deploy/srv-d51crjlactks73f79n20?key=HhImYj-9vT4
 
+      # Bước 9: Thông báo về Vercel (Vercel thường tự động nhận diện thay đổi trên main để deploy)
       - name: Notify Vercel
         run: echo "Frontend Vercel will auto-deploy."
