@@ -3,7 +3,7 @@ import React, { useEffect, useState, useCallback } from 'react';
 function App() {
   const [msg, setMsg] = useState('Loading...');
   const [count, setCount] = useState(null);
-  const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+  const API_URL = 'https://oss-node.onrender.com' || 'http://localhost:5000';
 
   const fetchData = useCallback(() => {
     fetch(`${API_URL}/api/data`)

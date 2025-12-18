@@ -29,12 +29,12 @@ jobs:
       - name: Deploy Backend Node (Render)
         if: success()
         # Thay link Hook của bạn vào đây
-        run: curl -X POST https://api.render.com/deploy/srv-d4vm3ie3jp1c73eo8hk0?key=i4Iy5rCl9v8
+        run: curl -X POST https://api.render.com/deploy/srv-d51cch4hg0os73bqm1r0?key=K_4JwCVMAAg
 
       - name: Deploy Project Python (Render)
         if: success()
         # Thay link Hook của bạn vào đây
-        run: curl -X POST https://api.render.com/deploy/srv-d4vm4rnpm1nc73brbjq0?key=4VJNPRmZgMM
+        run: curl -X POST https://api.render.com/deploy/srv-d51crjlactks73f79n20?key=HhImYj-9vT4
 
       - name: Notify Vercel
         run: echo "Frontend Vercel will auto-deploy."
