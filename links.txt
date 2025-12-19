@@ -2,7 +2,7 @@ Python
 https://oss-1.onrender.com/
 
 Node
-https://oss-hvx2.onrender.com/
+https://oss-node.onrender.com
 
 React
-https://oss-tau.vercel.app/
+https://oss-cuoi-ky.vercel.app/

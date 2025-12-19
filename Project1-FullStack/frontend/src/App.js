@@ -43,6 +43,7 @@ function App() {
   return (
     <div style={{textAlign: 'center', marginTop: '50px'}}>
       <h1>PROJECT 1: REACT & NODE</h1>
+      <h1>Đỗ Tiến Anh Khôi - Ca cuối</h1>
       
       {/* Hiển thị thông báo với màu xanh dương */}
       <h2 style={{color: 'blue'}}>{msg}</h2>
